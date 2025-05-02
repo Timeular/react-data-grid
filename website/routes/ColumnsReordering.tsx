@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 
 import { DataGrid } from '../../src';

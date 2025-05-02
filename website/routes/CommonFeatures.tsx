@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { faker } from '@faker-js/faker';
 import { createFileRoute } from '@tanstack/react-router';
@@ -384,7 +384,7 @@ function CommonFeatures() {
         </button>
       </div>
       <DataGrid
-        ref={gridRef}
+        handleRef={gridRef}
         rowKeyGetter={rowKeyGetter}
         columns={columns}
         rows={sortedRows}

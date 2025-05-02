@@ -1,3 +1,4 @@
+import React from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import { css } from '@linaria/core';
 import clsx from 'clsx';

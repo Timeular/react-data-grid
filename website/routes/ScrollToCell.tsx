@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { css } from '@linaria/core';
 
@@ -90,7 +90,7 @@ function ScrollToCell() {
         </button>
       </div>
       <DataGrid
-        ref={gridRef}
+        handleRef={gridRef}
         columns={columns}
         rows={rows}
         className="fill-grid"

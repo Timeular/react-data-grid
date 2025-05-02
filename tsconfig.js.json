@@ -7,6 +7,6 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": ["**/*.js", ".github/**/*.js", "package.json"],
+  "include": ["**/*.js", ".github/**/*.js", "package.json", "rolldown.config.ts"],
   "exclude": ["./coverage/**/*", "./dist/**/*", "./lib/**/*"]
 }

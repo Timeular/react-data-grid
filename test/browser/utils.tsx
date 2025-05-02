@@ -1,3 +1,4 @@
+import React from 'react';
 import { page } from '@vitest/browser/context';
 import { css } from '@linaria/core';
 

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 import { page, userEvent } from '@vitest/browser/context';
 
 import { DataGrid } from '../../src';
@@ -37,7 +37,7 @@ function Grid() {
         Scroll to cell
       </button>
       <DataGrid
-        ref={ref}
+        handleRef={ref}
         columns={columns}
         rows={rows}
         topSummaryRows={summaryRows}

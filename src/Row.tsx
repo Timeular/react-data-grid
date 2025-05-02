@@ -1,4 +1,4 @@
-import { memo, useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
 import clsx from 'clsx';
 
 import { RowSelectionContext, useLatestFunc, type RowSelectionContextValue } from './hooks';
@@ -82,11 +82,11 @@ function Row<R, SR>({
   );
 
   return (
-    <RowSelectionContext value={selectionValue}>
+    <RowSelectionContext.Provider value={selectionValue}>
       <div role="row" className={className} style={getRowStyle(gridRowStart)} {...props}>
         {cells}
       </div>
-    </RowSelectionContext>
+    </RowSelectionContext.Provider>
   );
 }
 

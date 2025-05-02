@@ -1,4 +1,4 @@
-import {
+import React, {
   useCallback,
   useImperativeHandle,
   useLayoutEffect,
@@ -118,15 +118,15 @@ type SharedDivProps = Pick<
   | 'role'
   | 'aria-label'
   | 'aria-labelledby'
-  | 'aria-description'
   | 'aria-describedby'
   | 'aria-rowcount'
   | 'className'
   | 'style'
+  | 'children'
 >;
 
 export interface DataGridProps<R, SR = unknown, K extends Key = Key> extends SharedDivProps {
-  ref?: Maybe<React.Ref<DataGridHandle>>;
+  handleRef?: Maybe<React.Ref<DataGridHandle>>;
   /**
    * Grid and data Props
    */
@@ -252,7 +252,7 @@ export interface DataGridProps<R, SR = unknown, K extends Key = Key> extends Sha
  */
 export function DataGrid<R, SR = unknown, K extends Key = Key>(props: DataGridProps<R, SR, K>) {
   const {
-    ref,
+    handleRef: ref,
     // Grid and data Props
     columns: rawColumns,
     rows,
@@ -298,11 +298,11 @@ export function DataGrid<R, SR = unknown, K extends Key = Key>(props: DataGridPr
     role: rawRole,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
-    'aria-description': ariaDescription,
     'aria-describedby': ariaDescribedBy,
     'aria-rowcount': rawAriaRowCount,
     'data-testid': testId,
-    'data-cy': dataCy
+    'data-cy': dataCy,
+    children
   } = props;
 
   /**
@@ -1180,7 +1180,6 @@ export function DataGrid<R, SR = unknown, K extends Key = Key>(props: DataGridPr
       role={role}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
-      aria-description={ariaDescription}
       aria-describedby={ariaDescribedBy}
       aria-multiselectable={isSelectable ? true : undefined}
       aria-colcount={columns.length}
@@ -1223,9 +1222,9 @@ export function DataGrid<R, SR = unknown, K extends Key = Key>(props: DataGridPr
       data-testid={testId}
       data-cy={dataCy}
     >
-      <DataGridDefaultRenderersContext value={defaultGridComponents}>
-        <HeaderRowSelectionChangeContext value={selectHeaderRowLatest}>
-          <HeaderRowSelectionContext value={headerSelectionValue}>
+      <DataGridDefaultRenderersContext.Provider value={defaultGridComponents}>
+        <HeaderRowSelectionChangeContext.Provider value={selectHeaderRowLatest}>
+          <HeaderRowSelectionContext.Provider value={headerSelectionValue}>
             {Array.from({ length: groupedColumnHeaderRowsCount }, (_, index) => (
               <GroupedColumnHeaderRow
                 key={index}
@@ -1255,8 +1254,8 @@ export function DataGrid<R, SR = unknown, K extends Key = Key>(props: DataGridPr
               shouldFocusGrid={!selectedCellIsWithinSelectionBounds}
               direction={direction}
             />
-          </HeaderRowSelectionContext>
-        </HeaderRowSelectionChangeContext>
+          </HeaderRowSelectionContext.Provider>
+        </HeaderRowSelectionChangeContext.Provider>
         {rows.length === 0 && noRowsFallback ? (
           noRowsFallback
         ) : (
@@ -1284,9 +1283,9 @@ export function DataGrid<R, SR = unknown, K extends Key = Key>(props: DataGridPr
                 />
               );
             })}
-            <RowSelectionChangeContext value={selectRowLatest}>
+            <RowSelectionChangeContext.Provider value={selectRowLatest}>
               {getViewportRows()}
-            </RowSelectionChangeContext>
+            </RowSelectionChangeContext.Provider>
             {bottomSummaryRows?.map((row, rowIdx) => {
               const gridRowStart = headerAndTopSummaryRowsCount + rows.length + rowIdx + 1;
               const summaryRowIdx = rows.length + rowIdx;
@@ -1319,7 +1318,7 @@ export function DataGrid<R, SR = unknown, K extends Key = Key>(props: DataGridPr
             })}
           </>
         )}
-      </DataGridDefaultRenderersContext>
+      </DataGridDefaultRenderersContext.Provider>
 
       {getDragHandle()}
 
@@ -1351,6 +1350,7 @@ export function DataGrid<R, SR = unknown, K extends Key = Key>(props: DataGridPr
           gridRef={gridRef}
         />
       )}
+      {children}
     </div>
   );
 }

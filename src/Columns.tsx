@@ -1,3 +1,5 @@
+import React from 'react';
+
 import { useHeaderRowSelection, useRowSelection } from './hooks/useRowSelection';
 import type { Column, RenderCellProps, RenderGroupCellProps, RenderHeaderCellProps } from './types';
 import { SelectCellFormatter } from './cellRenderers';

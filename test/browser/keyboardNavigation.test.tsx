@@ -1,3 +1,4 @@
+import React from 'react';
 import { page, userEvent } from '@vitest/browser/context';
 
 import { DataGrid, SelectColumn } from '../../src';

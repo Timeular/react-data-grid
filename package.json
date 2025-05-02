@@ -12,7 +12,6 @@
     "url": "git+https://github.com/adazzle/react-data-grid.git"
   },
   "bugs": "https://github.com/adazzle/react-data-grid/issues",
-  "type": "module",
   "exports": {
     "./lib/styles.css": "./lib/styles.css",
     ".": {
@@ -87,10 +86,10 @@
     "playwright": "^1.52.0",
     "postcss": "^8.5.2",
     "prettier": "3.5.3",
-    "react": "^19.1.0",
+    "react": "^16.13.0",
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
-    "react-dom": "^19.1.0",
+    "react-dom": "^16.13.0",
     "rolldown": "^1.0.0-beta.8",
     "typescript": "~5.8.2",
     "vite": "^6.3.2",
@@ -98,7 +97,7 @@
     "vitest-browser-react": "^0.1.1"
   },
   "peerDependencies": {
-    "react": "^19.0",
-    "react-dom": "^19.0"
+    "react": "^16",
+    "react-dom": "^16"
   }
 }

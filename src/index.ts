@@ -16,6 +16,7 @@ export { default as textEditor } from './editors/textEditor';
 export { default as renderHeaderCell } from './renderHeaderCell';
 export { renderSortIcon, renderSortPriority } from './sortStatus';
 export { useRowSelection, useHeaderRowSelection } from './hooks';
+export { getCellClassname, getCellStyle } from './utils';
 export type {
   Column,
   ColumnGroup,
