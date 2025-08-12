@@ -402,7 +402,52 @@ function CommonFeatures() {
         className="fill-grid"
         direction={direction}
         enableVirtualization={!isExporting}
-      />
+      >
+        <button
+          type="button"
+          style={{
+            position: 'sticky',
+            gridArea: '1 / 2',
+            top: '50%',
+            insetInlineStart: 'calc(var(--rdg-frozen-left-2) + 128px)',
+            zIndex: 1,
+            background: 'gray'
+          }}
+          onClick={() => {
+            const element = gridRef.current?.element;
+            if (element) {
+              element.scrollBy({
+                left: -element.clientWidth,
+                behavior: 'smooth'
+              });
+            }
+          }}
+        >
+          Prev
+        </button>
+        <button
+          type="button"
+          style={{
+            position: 'sticky',
+            gridArea: '1 / 2',
+            top: '50%',
+            insetInlineStart: 'calc(100% - 84px)',
+            zIndex: 1,
+            background: 'gray'
+          }}
+          onClick={() => {
+            const element = gridRef.current?.element;
+            if (element) {
+              element.scrollBy({
+                left: element.clientWidth,
+                behavior: 'smooth'
+              });
+            }
+          }}
+        >
+          Next
+        </button>
+      </DataGrid>
     </>
   );
 }
